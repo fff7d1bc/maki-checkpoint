@@ -12,7 +12,17 @@ Add to `~/.config/maki/init.lua`:
 maki.pack.add({ "https://github.com/fff7d1bc/maki-checkpoint" })
 ```
 
-The first load asks to approve the package and its permissions: `agent`, `session_read`, `session_write`.
+To pin this release:
+
+```lua
+maki.pack.add({ { src = "https://github.com/fff7d1bc/maki-checkpoint", version = "v0.1.0" } })
+```
+
+The first load asks to approve the package and its permissions: `agent`, `session_read`, `session_write`. After that the commit is recorded in `pack-lock.json` and loaded from disk without fetching; updates only happen with `/packupdate`.
+
+## Uninstall
+
+Remove the `maki.pack.add` entry from `~/.config/maki/init.lua`. That stops the package from loading and maki returns to its built-in compaction. `/packdel maki-checkpoint` removes the checkout as well.
 
 ## What it does
 
